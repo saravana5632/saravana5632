@@ -27,6 +27,7 @@ Building end-to-end **Machine Learning systems**, **Gemini-powered web applicati
 
 | Project | What It Does | Tech Stack | Links |
 | :--- | :--- | :--- | :--- |
+| **[TechPath](https://github.com/saravana5632/techpath)** *(Private Repo)* | AI-powered CS career & placement preparation platform featuring a Gemini ATS resume analyzer, multi-turn Technical/HR AI mock interviewer with scoring, learning roadmaps, practice problems, and company/application tracking | `React 19` `TypeScript` `Vite` `Tailwind CSS` `Express.js` `MongoDB` `Firebase` `Gemini API` | [Repo (Private)](https://github.com/saravana5632/techpath) |
 | **[Traffic Intelligence](https://github.com/saravana5632/Traffic-intelligence)** | Full-stack urban traffic forecasting platform with junction analytics, congestion tiers, risk scoring (0–100), and AI recommendations | `React` `Vite` `Python` `Flask` `XGBoost` | [Repo](https://github.com/saravana5632/Traffic-intelligence) · [Live App](https://traffic-intelligence5632.vercel.app/) |
 | **[CodeLabEdu](https://github.com/saravana5632/codelabedu)** | Open-source academic coding assessment platform with student/faculty dashboards, automated test-case evaluation, exam timers, and malpractice restrictions | `React` `TypeScript` `Vite` `Node.js` `Express` `Drizzle ORM` `Turso/SQLite` | [Repo](https://github.com/saravana5632/codelabedu) |
 | **[AI Health Care](https://github.com/saravana5632/ai-health-care)** | Full-stack AI healthcare platform with a Gemini-powered health assistant API, biometric context, Firebase authentication, PostgreSQL persistence, interactive charts, and PDF export | `React 19` `TypeScript` `Express` `Gemini API` `Drizzle ORM` `PostgreSQL` `Firebase` `Recharts` `Three.js` | [Repo](https://github.com/saravana5632/ai-health-care) |
@@ -36,7 +37,7 @@ Building end-to-end **Machine Learning systems**, **Gemini-powered web applicati
 
 ---
 
-## Project Tech Paths (Architecture & Engineering Flow)
+## Architecture Highlights
 
 ### 1. [Traffic Intelligence](https://github.com/saravana5632/Traffic-intelligence) — End-to-End ML Forecasting Pipeline
 
@@ -76,6 +77,27 @@ flowchart LR
 | **2. API & Auth Guard** | `Node.js`, `Express.js`, `JWT` | Protected routes under `/api/auth`, `/api/assessments`, `/api/student`, `/api/faculty`, and `/api/analytics` enforced by `authMiddleware.ts` |
 | **3. Evaluation Engine** | `controllers/student.ts` & `faculty.ts` | Executes algorithm submissions (Binary Search, Merge Sort, Quick Sort) against multi-case inputs, captures execution metrics, and calculates scores |
 | **4. Relational Schema** | `Drizzle ORM` + `Turso / SQLite` | Typed relational tables connecting `students`, `faculty`, `tests`, `questions`, `test_cases`, `submissions`, `submission_statistics`, `test_completions`, and `test_analytics` |
+
+---
+
+### 3. [TechPath](https://github.com/saravana5632/techpath) — AI Career Guidance & Mock Interview Pipeline
+
+```mermaid
+flowchart LR
+    U["Student & Admin React 19 UI"] --> API["Express.js API (JWT + Firebase Auth)"]
+    API --> ATS["ATS Resume Analyzer (/api/analyze-resume)"]
+    API --> INT["Multi-Turn AI Interviewer (/api/mock-interview/*)"]
+    ATS --> GEM["Google Gemini API (Structured JSON Output)"]
+    INT --> GEM
+    API --> DB["MongoDB (Mongoose) + Firestore"]
+```
+
+| Module | Endpoints / Pages | Technical Implementation |
+| :--- | :--- | :--- |
+| **1. Placement Portal** | `StudentLearning`, `Practice`, `Companies`, `Applications`, `AdminDashboard` | Full-stack `React 19` + `TypeScript` + `Tailwind CSS` workspace for roadmaps, practice problems, certificates, and application tracking |
+| **2. ATS Resume Analyzer** | `POST /api/analyze-resume` | Evaluates resumes against optional Job Descriptions via Gemini structured JSON schemas (`score`, `strengths`, `weaknesses`, `missingSkills`, `keywordAnalysis`) |
+| **3. AI Mock Interviewer** | `POST /api/mock-interview/{start,message,feedback}` | Conducts multi-turn Technical & HR rounds and generates structured `0–100` performance ratings plus suggested model answers |
+| **4. Persistence & Auth** | `server/routes/*`, `MongoDB`, `Firebase` | Combines `Mongoose` models, `JWT` auth routes, and `Firestore` security rules |
 
 ---
 
@@ -121,6 +143,7 @@ flowchart LR
 **Databases & Deployment**
 
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
 ![Turso](https://img.shields.io/badge/Turso-4FF8D2?style=flat-square&logo=turso&logoColor=black)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
 ![Drizzle ORM](https://img.shields.io/badge/Drizzle_ORM-C5F74F?style=flat-square&logo=drizzle&logoColor=black)

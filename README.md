@@ -2,7 +2,7 @@
 
 # Hi, I'm SaravanaKumar G 👋
 
-### B.Tech (CSBS) @ Panimalar Engineering College · AI/ML & Full-Stack Developer
+### B.Tech (CSBS) @ Panimalar Engineering College · Java | Python 
 
 Building end-to-end **Machine Learning systems**, **Gemini-powered web applications**, and **full-stack TypeScript platforms** — from feature engineering and backend APIs to cloud deployment.
 
